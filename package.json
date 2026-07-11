@@ -1,0 +1,71 @@
+{
+  "name": "elePro",
+  "version": "1.0.0",
+  "description": "Electron memo app",
+  "main": "./dist/main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "webpack-main": "webpack --config webpack.main.config.js",
+    "webpack-render": "webpack --config webpack.render.config.js",
+    "ele:dev": "electron .",
+    "dev": "webpack serve --config webpack.config.ts",
+    "build": "webpack --config webpack.config.ts --mode=production",
+    "typecheck": "tsc --noEmit",
+    "new:dev:renderer": "webpack serve --config webpack.config.ts --config-name renderer",
+    "new:build:main": "webpack --config webpack.config.ts --config-name main",
+    "new:start:dev": "set WEBPACK_DEV_SERVER=true&& electron .",
+    "new:build": "webpack --config webpack.config.ts",
+    "new:start": "electron .",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "package:win": "pnpm run new:build && set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/&& electron-builder --win",
+    "package:mac": "electron-builder --mac",
+    "package:all": "electron-builder --win --mac"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.1.1",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@types/electron": "^1.6.12",
+    "@types/node": "^26.1.1",
+    "@types/webpack": "^5.28.5",
+    "@types/webpack-node-externals": "^3.0.4",
+    "css-loader": "^7.1.4",
+    "electron": "^43.1.0",
+    "electron-builder": "^25.1.8",
+    "esbuild-loader": "^4.5.0",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.7",
+    "node-loader": "^2.1.0",
+    "style-loader": "^4.0.0",
+    "typescript": "^7.0.2",
+    "webpack": "^5.108.4",
+    "webpack-cli": "^7.2.1",
+    "webpack-dev-server": "^6.0.0",
+    "webpack-merge": "^6.0.1",
+    "webpack-node-externals": "^3.0.0"
+  },
+  "build": {
+    "appId": "com.electron.noteapp",
+    "productName": "Electron备忘录",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icon.icns"
+    }
+  }
+}

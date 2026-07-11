@@ -1,0 +1,51 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ElectronApp</title>
+    <!-- CSP：禁止外部脚本，禁止 eval，只允许本源和本页样式 -
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+</head>
+<body>
+    <h1>Hello Electron</h1>
+    <p>一个幽灵，共产主义的幽灵，在欧洲游荡。为了对这个幽灵进行神圣的围剿，旧欧洲的一切势力，教皇和沙皇、梅特涅和基佐、法国的激进派和德国的警察，都联合起来了。</p>
+    <div id="app"></div>
+
+    <h1>IPC通信</h1>
+    <input type="text" id="message">
+    <button id="btn">发送消息给主进程</button>
+    <div id="msg"></div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Electron备忘录</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; }
+    h1 { color: #2c3e50; text-align: center; }
+    .note-input { margin-bottom: 20px; }
+    #noteContent { width: 100%; height: 100px; padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 4px; }
+    #addNoteBtn { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    #addNoteBtn:hover { background: #2980b9; }
+    .note-list { margin-top: 30px; }
+    .note-item { padding: 15px; margin-bottom: 10px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #3498db; }
+    .note-time { font-size: 12px; color: #7f8c8d; margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Electron备忘录</h1>
+    <div class="note-input">
+      <textarea id="noteContent" placeholder="请输入备忘录内容..."></textarea>
+      <button id="addNoteBtn">添加备忘录</button>
+    </div>
+    <div class="note-list" id="noteList"></div>
+  </div>
+</body>
+</html>

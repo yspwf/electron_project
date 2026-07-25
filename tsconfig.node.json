@@ -1,32 +1,18 @@
-// {
-//   "extends": "./tsconfig.json",
-//   "compilerOptions": {
-//     "module": "commonjs",
-//     "moduleResolution": "node",
-//     "target": "ES2022",
-//     "lib": ["ES2022"],
-//     "types": ["node"],
-    
-//     // 只做类型检查，不输出（vite-plugin-electron 用 esbuild 编译）
-//     "noEmit": true,
-    
-//     // ❌ 不需要 allowImportingTsExtensions（主进程不用 .ts 导入）
-//     "allowImportingTsExtensions": false
-//   },
-//   "include": ["electron/**/*", "vite.config.ts"],
-//   "exclude": ["src/**/*"]
-// }
-
 {
-  "extends": "./tsconfig.json",
   "compilerOptions": {
+    "target": "ES2022",
     "module": "commonjs",
     "moduleResolution": "node",
     "lib": ["ES2022"],
     "types": ["node"],
     "noEmit": true,
-    "allowImportingTsExtensions": false
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true
   },
   "include": ["electron/**/*", "vite.config.ts"],
-  "exclude": ["src/**/*"]
+  "exclude": ["node_modules", "dist"]
 }

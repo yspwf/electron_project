@@ -6,5 +6,6 @@ interface Window {
     platform: string;
     node: string;
     electron: string;
+    getMessage: () => Promise<unknown>;
   };
 }

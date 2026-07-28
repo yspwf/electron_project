@@ -6,11 +6,16 @@ contextBridge.exposeInMainWorld('electronAPI', {
   minimize: () => ipcRenderer.invoke('window:minimize'),
   maximize: () => ipcRenderer.invoke('window:maximize'),
   close: () => ipcRenderer.invoke('window:close'),
+
+  //
+  cpuLoad: () => ipcRenderer.invoke('cpuLoad'),
+  mem: () => ipcRenderer.invoke('mem'),
+  disks: () => ipcRenderer.invoke('disks'),
   
   // 平台信息
   platform: process.platform,
   node: process.versions.node,
   electron: process.versions.electron,
-  getMessage: () => ipcRenderer.invoke('get-message'), // 暴露方法给 Flutter
+  getMessage: () => ipcRenderer.invoke('get-message'),
   invoke: (method: any, args: any) => ipcRenderer.invoke(method, args), // 暴露 invoke 方法
 });

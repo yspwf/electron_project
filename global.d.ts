@@ -7,5 +7,8 @@ interface Window {
     node: string;
     electron: string;
     getMessage: () => Promise<unknown>;
+    cpuLoad: () => Promise<unknown>;
+    mem: () => Promise<unknown>;
+    disks: () => Promise<unknown>;
   };
 }

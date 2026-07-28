@@ -87,7 +87,8 @@
 
 
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+// import react from '@vitejs/plugin-react';
+import react from '@vitejs/plugin-react-swc';
 import electron from 'vite-plugin-electron';
 import renderer from 'vite-plugin-electron-renderer';
 // import path from 'path';
@@ -95,6 +96,9 @@ import { resolve } from 'node:path';
 
 export default defineConfig({
   plugins: [
+    // react({
+    //     jsxRuntime: "automatic", // 使用新的 JSX 转换（React 17+），无需显式导入 React
+    // }),
     react(),
     electron([
       {
@@ -157,22 +161,39 @@ export default defineConfig({
     sourcemap: true, // 生成 source map
     rolldownOptions: {
         output: {
-                manualChunks(id) {
+            manualChunks(id) {
+                if (id.includes('pages/')) {
+                    const match = id.match(/pages\/([^/]+)/);
+                    if (match) return `page-${match[1]}`;
+                }
+
                 if (id.includes('node_modules')) {
                     if (id.includes('react') || id.includes('react-dom')) {
-                    return 'react-vendor'
+                        return 'react-vendor'
                     }
-                    if (id.includes('react-router') || id.includes('@remix-run/router')) {
-                    return 'router-vendor'
+                    if (id.includes('react-router-dom') || id.includes('@remix-run/router')) {
+                        return 'router-vendor'
                     }
                     // 其他第三方
                     return 'vendor'
                 }
             },
+            // manualChunks: {
+            //     'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+            // }
         }
     },
     chunkSizeWarningLimit: 1000,
+    target:'baseline-widely-available',
+    cssCodeSplit:true,
+    reportCompressedSize:true,
+    assetsDir:'assets',
   },
+    css:{
+        modules:{
+            localsConvention:'camelCaseOnly',
+        },
+    },
   // ✅ Vite 处理路径别名（替代 TS baseUrl/paths）
   resolve: {
     alias: {

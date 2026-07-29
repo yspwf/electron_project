@@ -1,4 +1,4 @@
-import { Menu, dialog, BrowserWindow, type MenuItemConstructorOptions } from 'electron';
+import { Menu, dialog, BrowserWindow, type MenuItemConstructorOptions, app } from 'electron';
 
 export const menuSet = () => {
     const template: MenuItemConstructorOptions[] = [
@@ -57,9 +57,9 @@ export const menuSet = () => {
                     label: '关于electronapp',
                     click() {
                         dialog.showMessageBox({
-                        message: '这是一个Electron应用！',
-                        type: 'info',
-                        title: 'electron应用'
+                            message: '这是一个Electron应用！',
+                            type: 'info',
+                            title: 'electron应用'
                         });
                     }
                 },
@@ -67,9 +67,9 @@ export const menuSet = () => {
                     label: '关于electronapp',
                     click() {
                         dialog.showMessageBox({
-                            message: '这是一个Electron应用！',
                             type: 'info',
-                            title: 'electron应用'
+                            title: 'Electron备忘录 v1.0',  
+                            message: '基于Electron + HTML + CSS + JS开发' + app.getVersion()
                         });
                     }
                 }

@@ -1,13 +1,15 @@
-import { type ReactElement, lazy } from 'react'
+import { lazy, type ReactElement } from 'react'
 import { createHashRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { useUserStore } from './store/userStore'
 // import Home from './pages/Home'
-// import About from './pages/about'
+// import About from './pages/About'
 // import Login from './pages/Login'
 
-const Home = lazy(() => import('./pages/Home'))
-const About = lazy(() => import('./pages/About'))
-const Login = lazy(() => import('./pages/Login'))
+
+const Home = lazy(()=> import('./pages/Home'))
+const About = lazy(()=> import('./pages/About'))
+const Login = lazy(()=> import('./pages/Login'))
+
 
 function ProtectedRoute({ children }: { children: ReactElement }) {
   const { isLogin } = useUserStore() as { isLogin: boolean }
